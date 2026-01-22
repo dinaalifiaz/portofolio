@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asian Drama Diaries</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Asian Drama Diaries</h1>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-list">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#reviews">Review Drama</a></li>
+          <li><a href="#rekomendasi">Rekomendasi</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / Beranda -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <h2>Temukan drama Korea & China terbaik</h2>
+          <p>Ulasan singkat, rekomendasi genre, dan galeri poster untuk penggemar K-Drama & C-Drama.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#reviews">Lihat Review</a>
+            <a class="btn outline" href="#rekomendasi">Rekomendasi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section container">
+      <h3 class="section-title">Review Drama</h3>
+      <div class="filters">
+        <input id="searchInput" placeholder="Cari judul atau genre..." />
+        <select id="filterSelect">
+          <option value="all">Semua</option>
+          <option value="kdrama">K-Drama</option>
+          <option value="cdrama">C-Drama</option>
+        </select>
+      </div>
+
+      <div id="posts" class="cards-grid">
+        <!-- Contoh card (ubah/duplicate sesuai kebutuhan) -->
+        <article class="card" data-type="kdrama" data-title="Crash Landing on You">
+          <div class="poster">Poster</div>
+          <div class="card-body">
+            <h4 class="card-title">Crash Landing on You</h4>
+            <p class="meta">K-Drama · 2020 · Rating: ★★★★☆</p>
+            <p class="excerpt">Premis: Seorang pewaris Korea Selatan mendarat tak sengaja di Korea Utara...</p>
+            <div class="card-actions">
+              <button class="btn small" data-open-review="1">Baca</button>
+              <button class="btn small outline" data-open-gallery="1">Lihat Poster</button>
+            </div>
+          </div>
+        </article>
+		
+		<article class="card" data-type="cdrama" data-title="When I Fly Towards You">
+          <div class="poster">Poster</div>
+          <div class="card-body">
+            <h4 class="card-title">When I Fly Towards You</h4>
+			 <p class="meta">C-Drama · 2023 · Rating: ★★★★☆</p>
+            <p class="excerpt">Premis: Kisah manis dua siswa SMA yang tumbuh bersama dari pertemanan menjadi cinta, penuh momen hangat dan lucu...</p>
+            <div class="card-actions">
+              <button class="btn small" data-open-review="2">Baca</button>
+              <button class="btn small outline" data-open-gallery="2">Lihat Poster</button>
+            </div>
+          </div>
+        </article>
+		
+		 <!-- Tambah card lain sesuai bahan -->
+      </div>
+    </section>
+
+    <!-- Rekomendasi -->
+    <section id="rekomendasi" class="section container">
+      <h3 class="section-title">Rekomendasi</h3>
+      <div class="recommend-list">
+        <div class="rec-item"><strong>Romantis</strong><br/> Crash Landing on You, Business Proposal</div>
+        <div class="rec-item"><strong>Romantis Sekolah</strong><br/> When I Fly Towards You, Hidden Love</div>
+        <div class="rec-item"><strong>Sejarah / Fantasi</strong><br/> Hotel Del Luna, Love Between Fairy and Devil</div>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="section container">
+      <h3 class="section-title">Galeri</h3>
+      <div class="gallery-grid" id="gallery">
+        <!-- Placeholder images — ganti dengan gambar nyata -->
+        <div class="gallery-item" data-img="Poster Crash Landing on You">Poster 1</div>
+        <div class="gallery-item" data-img="Poster When I Fly Towards You">Poster 2</div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="section container">
+      <h3 class="section-title">Kontak</h3>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label>
+          Nama
+          <input name="name" required placeholder="Nama kamu" />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required placeholder="email@contoh.com" />
+        </label>
+        <label>
+          Pesan / Request Review
+          <textarea name="message" rows="4" placeholder="Mau minta review drama apa?"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Kirim</button>
+        </div>
+        <p class="form-note" id="formNote" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Asian Drama Diaries — dibuat oleh Dina</p>
+    </div>
+  </footer>
+
+  <!-- Modal (bisa dipakai untuk galeri / detail) -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
